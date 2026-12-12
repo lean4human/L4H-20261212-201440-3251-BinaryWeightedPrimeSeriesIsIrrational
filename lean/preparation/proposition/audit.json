@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Mathlib gives the values two, three, and five at indices zero, one, and two.",
+      "clause": "prime-index",
+      "conclusion": "At every Lean index the resulting numerator equals the source prime with index n plus one.",
+      "definitions": "Nat.nth Nat.Prime selects the nth zero-based element of the primes in increasing order. The real cast preserves that prime as the numerator.",
+      "dependencies": "Mathlib’s Nat.nth enumerates the elements of an infinite predicate in increasing order. Its lemmas nth_prime_zero_eq_two, nth_prime_one_eq_three, and nth_prime_two_eq_five confirm the first three values.",
+      "hypotheses": "The enumerated predicate is primality on the natural numbers.",
+      "nonvacuity": "There are infinitely many natural primes. The enumeration supplies an element at every index.",
+      "quantifiers": "The source term is defined for every positive integer index. The Lean function ranges over every natural number and uses source index n plus one.",
+      "scope_and_credit": "Erdős and Graham identify the numerator as the nth prime across printed pages 61–62. The frozen bilingual definitions make its one-based convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At Lean index zero the term is two divided by two. The next two terms are three divided by four and five divided by eight.",
+      "clause": "binary-weights",
+      "conclusion": "At index n, Lean sums the source prime with index n plus one divided by two to the power n plus one. The resulting infinite sum is the source value.",
+      "definitions": "The base two is real and the exponent n plus one is natural. The real division gives the weight two to the negative of that exponent.",
+      "dependencies": "Mathlib interprets the expression as real division, a natural power, and a total sum. Land’s draft gives the unconditional growth bound in equation (2).",
+      "hypotheses": "All denominators are positive. The classical Chebyshev bound p_n = O(n log(2n)) is enough for summability.",
+      "nonvacuity": "The bound by a constant times n log(2n) divided by two to the nth power gives absolute convergence by comparison. The total sum is therefore the limit of the finite sums.",
+      "quantifiers": "The bijection n ↦ n + 1 pairs every Lean summand with exactly one source summand.",
+      "scope_and_credit": "The frozen exponent gives the literal sum in the monograph. The fixed Formal Conjectures declaration prints an unshifted exponent. Under real division, its displayed summands would give twice the source sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predicate applies to the full convergent sum. A finite partial sum would be rational because each summand is rational.",
+      "clause": "irrationality",
+      "conclusion": "The proposition asserts irrationality of the specified real sum. Its negation gives rationality and answers the same question negatively.",
+      "definitions": "Irrational means that the real number lies outside the image of the rationals.",
+      "dependencies": "The statement uses Mathlib’s Irrational predicate and the real total sum. The fixed Formal Conjectures declaration contains a proof placeholder. The two literature arguments leave the unconditional question open.",
+      "hypotheses": "The frozen target contains no arithmetic conjecture as a premise. Land’s Theorem 2 assumes Kuperberg’s uniform prime-tuples conjecture. Ringer’s Corollary 1.2 uses an arithmetic hypothesis implied by that conjecture.",
+      "nonvacuity": "The real series converges and determines the number to which Irrational is applied.",
+      "quantifiers": "The target is one closed proposition about the single real number determined by the prime sequence and the binary weights.",
+      "scope_and_credit": "Erdős posed the question and recorded it with Graham. Land’s September 2026 draft gives conditional irrationality. Ringer’s September 2026 draft gives conditional base-two normality, which implies irrationality. On 12 December 2026 UTC, the maintained Erdős Problems record still listed E251 as open, with status last updated on 31 August 2025. Its sole listed proof claim for the specified series was conditional.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "930e83be0138700f00df4cca6979dd907cdd44b8f47822c9d3b30b0fbb5fd44a",
+  "repository": "lean4human/L4H-20261212-201440-3251-BinaryWeightedPrimeSeriesIsIrrational",
+  "reviewer_operation": "site-review-5R28KkOM9YnrLDn1n9jwfAv-nG-4-vhDCFcl7gVEVp0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Item (i) of Erdős and Graham’s 1980 monograph introduces the nth prime at the end of page 61 and raises the binary-weighted sum on page 62. Erdős Problems 251 asks the same irrationality question. The frozen statement specifies the increasing prime sequence starting at two, the power of two at each positive index, and the sum over all those indices. Lean transports every term by the bijection n ↦ n + 1 from the natural numbers to the positive integers. The classical prime growth bound ensures convergence. A proof gives an affirmative answer and a refutation gives a negative answer. KaTeX 0.19.1 rendered all fourteen formula occurrences in the frozen English and Chinese statements and definitions.",
+  "source_digest": "1836db43713b130aae89137c90b4832aaa1667e872010107c9fdea056c734e5e",
+  "target_id": "proposition"
+}

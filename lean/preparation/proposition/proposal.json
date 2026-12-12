@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_n$ be the $n$th prime in increasing order, indexed from $p_1=2$, $p_2=3$, $p_3=5$.",
+      "id": "prime-index",
+      "lean_fragment": "fun n : ℕ => (Nat.nth Nat.Prime n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\\sum_{n=1}^{\\infty}\\frac{p_n}{2^n}\\]",
+      "id": "binary-weights",
+      "lean_fragment": "tsum (fun n : ℕ => (Nat.nth Nat.Prime n : ℝ) / (2 : ℝ) ^ (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the real number \\[\\sum_{n=1}^{\\infty}\\frac{p_n}{2^n}\\] irrational?",
+      "id": "irrationality",
+      "lean_fragment": "Irrational (tsum (fun n : ℕ => (Nat.nth Nat.Prime n : ℝ) / (2 : ℝ) ^ (n + 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-91dfdbf9bfc40be19ba6081363df7ba50c2d9baa",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the real sum by pairing the first prime with the weight one half and halving the weight at each successive prime. A proof or refutation settles the original irrationality question.",
+      "credit": "Paul Erdős posed the question and recorded it with Ronald L. Graham in their 1980 monograph. Johan Land gave a conditional irrationality argument under Vivian Kuperberg’s uniform Hardy–Littlewood conjecture for prime tuples. Stefan Ringer obtained conditional normality in base two under an arithmetic hypothesis implied by the same conjecture. Erdős Problems continues to list the unconditional question as open.",
+      "motivation": "The series asks how the spacing of the primes affects the rationality of their binary-weighted sum. The summands occupy overlapping binary places, so carries affect the digits of the resulting number.",
+      "statement": "Is the real number \\[\\sum_{n=1}^{\\infty}\\frac{p_n}{2^n}\\] irrational?",
+      "title": "Erdős’s Irrationality Question for the Binary-Weighted Prime Series"
+    },
+    "zh": {
+      "contribution": "形式化陈述把第一个素数与二分之一的权重配对，之后每换到下一个素数就把权重减半，并在实数中求和。证明或否证即可回答原来的无理性问题。",
+      "credit": "保罗·埃尔德什提出该问题，并与罗纳德·格雷厄姆在一九八〇年的专著中记录。约翰·兰德在薇薇安·库珀伯格的一致版哈代–李特尔伍德素数元组猜想下给出了无理性的条件论证。斯特凡·林格在该猜想所蕴含的算术假设下得到了二进制正规性。埃尔德什问题目录仍将无条件命题列为开放。",
+      "motivation": "这道题考察素数的间距如何影响二进加权和的有理性。相邻项在二进制中会占用相同的数位，进位会影响所得实数的数字。",
+      "statement": "实数 \\[\\sum_{n=1}^{\\infty}\\frac{p_n}{2^n}\\] 是无理数吗？",
+      "title": "埃尔德什的二进加权素数级数无理性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-201440-3251-BinaryWeightedPrimeSeriesIsIrrational",
+  "review_scope": {
+    "boundary_cases": "Lean indices zero, one, and two give two over two, three over four, and five over eight. Every real denominator is positive.",
+    "correspondence": {
+      "conclusion": "The closed proposition asks whether the entire real sum is irrational. Its negation says the same sum is rational.",
+      "correspondence": "The map from Lean index n to source index n plus one is a bijection. It preserves each numerator and each denominator. The frozen English and Chinese statements and definitions match this correspondence.",
+      "definitions": "Mathlib enumerates the primes in increasing order from index zero. At Lean index n, the numerator is the real cast of the prime with source index n plus one and the denominator is two raised to that same positive index.",
+      "hypotheses": "The question fixes the actual primes and imposes no conjectural premise. The prime growth bound used for absolute convergence holds unconditionally.",
+      "reviewer": "site-review-5R28KkOM9YnrLDn1n9jwfAv-nG-4-vhDCFcl7gVEVp0",
+      "scope": "The target covers the main question in E251. The factorial-weighted result in the surrounding item and the generalizations in the later references are separate statements.",
+      "source_statement": "Item (i) of section 7 in Erdős and Graham defines the nth prime on printed pages 61–62 and raises the irrationality of its binary-weighted sum on page 62. Erdős Problems 251 presents this as a direct question."
+    },
+    "dependencies": "The statement uses Mathlib’s natural-number prime enumeration, real casts, natural powers, total sum, and Irrational predicate. The frozen target explicitly shifts the power by one and so denotes the source sum term for term. The fixed Formal Conjectures declaration displays an unshifted power and has a proof placeholder.",
+    "domains": "The source uses positive integer indices. Lean uses natural numbers including zero and forms every quotient and the infinite sum in the reals.",
+    "nonvacuity": "The primes are infinite, so the enumeration has a prime at every index. The classical bound p_n = O(n log(2n)) makes the binary-weighted series absolutely convergent. Its Lean total sum therefore represents the ordinary limit of partial sums.",
+    "preparer": "site-publication-91dfdbf9bfc40be19ba6081363df7ba50c2d9baa",
+    "reviewer": "site-review-5R28KkOM9YnrLDn1n9jwfAv-nG-4-vhDCFcl7gVEVp0",
+    "source_sha256": "1836db43713b130aae89137c90b4832aaa1667e872010107c9fdea056c734e5e",
+    "target_digest": "250137847e1f68bcff86d334144479bbe8ecaec4a77599278b87914dcc67dab4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős and Graham (1980), section 7, item (i), pp. 61–62. Erdős Problems, Problem 251, main question.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question. Paul Erdős and Ronald L. Graham recorded it in their 1980 monograph. Johan Land proved irrationality and Stefan Ringer proved normality of the series under Kuperberg’s uniform prime-tuples conjecture.",
+    "revision": "91dfdbf9bfc40be19ba6081363df7ba50c2d9baa",
+    "sha256": "1836db43713b130aae89137c90b4832aaa1667e872010107c9fdea056c734e5e"
+  },
+  "source_digest": "1836db43713b130aae89137c90b4832aaa1667e872010107c9fdea056c734e5e",
+  "sources": {
+    "README.md": {
+      "sha256": "1836db43713b130aae89137c90b4832aaa1667e872010107c9fdea056c734e5e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nIrrational (tsum (fun n : ℕ => (Nat.nth Nat.Prime n : ℝ) / (2 : ℝ) ^ (n + 1)))\n)\n",
+    "state": "preparing",
+    "target_digest": "250137847e1f68bcff86d334144479bbe8ecaec4a77599278b87914dcc67dab4"
+  },
+  "target_id": "proposition"
+}
