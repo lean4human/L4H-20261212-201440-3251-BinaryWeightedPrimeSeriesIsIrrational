@@ -31,8 +31,8 @@
         "locator": "Erdős and Graham (1980), section 7, item (i), pp. 61–62. Erdős Problems, Problem 251, main question.",
         "path": "README.md",
         "prior_credit": "Paul Erdős posed the question. Paul Erdős and Ronald L. Graham recorded it in their 1980 monograph. Johan Land proved irrationality and Stefan Ringer proved normality of the series under Kuperberg’s uniform prime-tuples conjecture.",
-        "revision": "289b527b73af1b934e9ae090a11cacfdc77e8c9d",
-        "sha256": "cf5dfbb07995bd4f6cfe61e1cfc1c89448c3636f544865a8ca3685900c5693cb"
+        "revision": "91dfdbf9bfc40be19ba6081363df7ba50c2d9baa",
+        "sha256": "1836db43713b130aae89137c90b4832aaa1667e872010107c9fdea056c734e5e"
       },
       "state": "preparing",
       "target_digest": "250137847e1f68bcff86d334144479bbe8ecaec4a77599278b87914dcc67dab4"
