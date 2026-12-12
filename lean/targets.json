@@ -24,6 +24,30 @@
           "value": "Lean 命题固定实数级数及从第一个素数开始的下标。证明或否证该命题可判定按二进几何权重对相继素数求和所得的实数是否无理。"
         }
       },
+      "review": {
+        "boundary_cases": "Lean indices zero, one, and two give two over two, three over four, and five over eight. Every real denominator is positive.",
+        "correspondence": {
+          "conclusion": "The closed proposition asks whether the entire real sum is irrational. Its negation says the same sum is rational.",
+          "correspondence": "The map from Lean index n to source index n plus one is a bijection. It preserves each numerator and each denominator. The frozen English and Chinese statements and definitions match this correspondence.",
+          "definitions": "Mathlib enumerates the primes in increasing order from index zero. At Lean index n, the numerator is the real cast of the prime with source index n plus one and the denominator is two raised to that same positive index.",
+          "hypotheses": "The question fixes the actual primes and imposes no conjectural premise. The prime growth bound used for absolute convergence holds unconditionally.",
+          "reviewer": "site-review-5R28KkOM9YnrLDn1n9jwfAv-nG-4-vhDCFcl7gVEVp0",
+          "scope": "The target covers the main question in E251. The factorial-weighted result in the surrounding item and the generalizations in the later references are separate statements.",
+          "source_statement": "Item (i) of section 7 in Erdős and Graham defines the nth prime on printed pages 61–62 and raises the irrationality of its binary-weighted sum on page 62. Erdős Problems 251 presents this as a direct question."
+        },
+        "dependencies": "The statement uses Mathlib’s natural-number prime enumeration, real casts, natural powers, total sum, and Irrational predicate. The frozen target explicitly shifts the power by one and so denotes the source sum term for term. The fixed Formal Conjectures declaration displays an unshifted power and has a proof placeholder.",
+        "domains": "The source uses positive integer indices. Lean uses natural numbers including zero and forms every quotient and the infinite sum in the reals.",
+        "evidence": {
+          "audit_sha256": "3c12d782aa2d285b9e15a42904558ea1080ec011557406efbe5fb6d0600925a0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "930e83be0138700f00df4cca6979dd907cdd44b8f47822c9d3b30b0fbb5fd44a"
+        },
+        "nonvacuity": "The primes are infinite, so the enumeration has a prime at every index. The classical bound p_n = O(n log(2n)) makes the binary-weighted series absolutely convergent. Its Lean total sum therefore represents the ordinary limit of partial sums.",
+        "preparer": "site-publication-91dfdbf9bfc40be19ba6081363df7ba50c2d9baa",
+        "reviewer": "site-review-5R28KkOM9YnrLDn1n9jwfAv-nG-4-vhDCFcl7gVEVp0",
+        "source_sha256": "1836db43713b130aae89137c90b4832aaa1667e872010107c9fdea056c734e5e",
+        "target_digest": "250137847e1f68bcff86d334144479bbe8ecaec4a77599278b87914dcc67dab4"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "91dfdbf9bfc40be19ba6081363df7ba50c2d9baa",
         "sha256": "1836db43713b130aae89137c90b4832aaa1667e872010107c9fdea056c734e5e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "250137847e1f68bcff86d334144479bbe8ecaec4a77599278b87914dcc67dab4"
     }
   }
