@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-201440-3251-BinaryWeightedPrimeSeriesIsIrrational",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the real number \\[\\sum_{n=1}^{\\infty}\\frac{p_n}{2^n}\\] irrational?",
+          "title": "Erdős’s Irrationality Question for the Binary-Weighted Prime Series",
+          "value": "The Lean target fixes the real series and its one-based prime indexing. A proof or a refutation settles whether geometrically weighting the successive primes in base two produces an irrational number."
+        },
+        "zh": {
+          "statement": "实数 \\[\\sum_{n=1}^{\\infty}\\frac{p_n}{2^n}\\] 是无理数吗？",
+          "title": "埃尔德什的二进加权素数级数无理性问题",
+          "value": "Lean 命题固定实数级数及从第一个素数开始的下标。证明或否证该命题可判定按二进几何权重对相继素数求和所得的实数是否无理。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős and Graham (1980), section 7, item (i), pp. 61–62. Erdős Problems, Problem 251, main question.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the question. Paul Erdős and Ronald L. Graham recorded it in their 1980 monograph. Johan Land proved irrationality and Stefan Ringer proved normality of the series under Kuperberg’s uniform prime-tuples conjecture.",
+        "revision": "289b527b73af1b934e9ae090a11cacfdc77e8c9d",
+        "sha256": "cf5dfbb07995bd4f6cfe61e1cfc1c89448c3636f544865a8ca3685900c5693cb"
+      },
+      "state": "preparing",
+      "target_digest": "250137847e1f68bcff86d334144479bbe8ecaec4a77599278b87914dcc67dab4"
+    }
+  }
 }
