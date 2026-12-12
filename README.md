@@ -1,3 +1,19 @@
+# Erdős’s Irrationality Question for the Binary-Weighted Prime Series
+
+## Original statement
+
+Is the real number \[\sum_{n=1}^{\infty}\frac{p_n}{2^n}\] irrational?
+
+## Source or original work
+
+Paul Erdős’s question, recorded in Paul Erdős and Ronald L. Graham, Old and New Problems and Results in Combinatorial Number Theory (1980), section 7, item (i), pp. 61–62. Erdős Problems lists it as Problem 251.
+
+## Definitions and assumptions
+
+Let $p_n$ be the $n$th prime in increasing order, indexed from $p_1=2$, $p_2=3$, $p_3=5$. The sum is taken in $\mathbb{R}$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
